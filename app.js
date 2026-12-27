@@ -16,12 +16,33 @@
     document.documentElement.classList.add('js-motion-ready');
   }
 
+  /* ---------- GOOGLE FORM PRE-FILL CONFIG (verified vs scripts/create-tara-na-form.gs) ---------- */
+  const FORM_CONFIG = {
+    baseUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSdl0Vq2Zc60rJVLegUBwUenpOoGolsBFTiqgghYgF4BqR9ZdA/viewform',
+    schoolEntryId: 'entry.1231994968',
+    helpEntryId: 'entry.279303305',
+    otherValue: '__other__'
+  };
+
+  // Exact Q4 checkbox choice strings from scripts/create-tara-na-form.gs
+  const HELP_LANES = [
+    'Spread the word at my school (announcements, posters, inviting friends)',
+    'Connect with other schools (message other Filipino clubs and share updates)',
+    'Make cool stuff (design flyers, take photos, film videos, or make posts)',
+    'Help run things (plan hangouts, bring supplies, set up tables, or event-day help)',
+    'Music, food, and performing (perform, host/MC, or plan games and food booths)',
+    'Welcome new people (say hi to new students and make sure no one sits alone)',
+    'Not sure yet! (just put me where you need help)'
+  ];
+  const HELP_LANE_SET = new Set(HELP_LANES);
+
   /* ---------- SINGLE SOURCE OF TRUTH: PROJECTS ---------- */
   const PROJECTS = {
     'newcomers': {
       id: 'newcomers',
       name: 'Meet Filipino/x Newcomers',
       theme: 'theme-blue',
+      helpLane: 'Welcome new people (say hi to new students and make sure no one sits alone)',
       shortTask: 'invite a new student to join our group at lunch',
       friendLine: 'want to help welcome a new student to our lunch table with me for Tara Na?',
       teacherLine: 'Could you help point me to our Filipino club or a welcoming space for Meet Filipino/x Newcomers?',
@@ -37,6 +58,7 @@
       id: 'never-alone-lunch',
       name: 'Never Alone Lunch',
       theme: 'theme-gold',
+      helpLane: 'Help run things (plan hangouts, bring supplies, set up tables, or event-day help)',
       shortTask: 'help welcome students at the next lunch',
       friendLine: 'want to grab a table with me for Never Alone Lunch so nobody has to eat alone?',
       teacherLine: 'Could you help me find out who to talk to about setting up a Never Alone Lunch table at school?',
@@ -52,6 +74,7 @@
       id: 'youth-spotlight',
       name: 'Filipino/x Youth Spotlight',
       theme: 'theme-red',
+      helpLane: 'Make cool stuff (design flyers, take photos, film videos, or make posts)',
       shortTask: 'help feature a student artist, creator, or entrepreneur',
       friendLine: 'want to team up with me to feature student artists or creators for Filipino/x Youth Spotlight?',
       teacherLine: 'Could you help connect me with our Filipino club rep so I can help with Filipino/x Youth Spotlight?',
@@ -67,6 +90,7 @@
       id: 'mano-po',
       name: 'Mano Po',
       theme: 'theme-coral',
+      helpLane: 'Spread the word at my school (announcements, posters, inviting friends)',
       shortTask: 'listen to an elder’s story (with their permission before sharing)',
       friendLine: 'want to join me on Mano Po to honour elders and collect stories with their permission?',
       teacherLine: 'Could you help connect me with our Filipino club rep about starting Mano Po at our school?',
@@ -82,6 +106,7 @@
       id: 'connecting-back-home',
       name: 'Connecting Back Home',
       theme: 'theme-navy',
+      helpLane: 'Connect with other schools (message other Filipino clubs and share updates)',
       shortTask: 'help brainstorm a teacher-supported connection with students in the Philippines',
       friendLine: 'want to help brainstorm a teacher-supported school exchange for Connecting Back Home?',
       teacherLine: 'Could you help us explore a teacher-supported Connecting Back Home project with TCDSB’s Tara Na network?',
@@ -102,6 +127,7 @@
       label: 'I like creating content',
       role: 'Media',
       projectId: 'youth-spotlight',
+      helpLane: 'Make cool stuff (design flyers, take photos, film videos, or make posts)',
       task: 'Draft three interview questions for a student artist.',
       joinLine: 'Could I help draft three interview questions for a student artist?'
     },
@@ -110,6 +136,7 @@
       label: 'I like meeting people',
       role: 'Welcome team',
       projectId: 'newcomers',
+      helpLane: 'Welcome new people (say hi to new students and make sure no one sits alone)',
       task: 'Invite a new student to join your group at lunch.',
       joinLine: 'Could I help invite a new student to join our group at lunch?'
     },
@@ -118,6 +145,7 @@
       label: 'I like organizing',
       role: 'Planning',
       projectId: 'never-alone-lunch',
+      helpLane: 'Help run things (plan hangouts, bring supplies, set up tables, or event-day help)',
       task: 'Ask a teacher about a lunch space and pick a date.',
       joinLine: 'Could I help ask a teacher about a lunch space and pick a date?'
     },
@@ -126,6 +154,7 @@
       label: 'I like performing',
       role: 'Performer or host',
       projectId: 'youth-spotlight',
+      helpLane: 'Music, food, and performing (perform, host/MC, or plan games and food booths)',
       task: 'Pitch a short performance with a friend.',
       joinLine: 'Could I pitch a short performance with a friend?'
     },
@@ -134,6 +163,7 @@
       label: 'I like listening and helping',
       role: 'Story collector',
       projectId: 'mano-po',
+      helpLane: 'Welcome new people (say hi to new students and make sure no one sits alone)',
       task: 'Ask an elder which story they would like to share.',
       joinLine: 'Could I ask an elder which story they would like to share (with permission first)?'
     },
@@ -142,6 +172,7 @@
       label: 'I want to lead',
       role: 'School representative',
       projectId: 'connecting-back-home',
+      helpLane: 'Connect with other schools (message other Filipino clubs and share updates)',
       task: 'Ask a teacher to help plan a school-to-school exchange.',
       joinLine: 'Could I help ask a teacher about planning a school-to-school exchange?'
     },
@@ -150,6 +181,7 @@
       label: 'I’m still figuring it out',
       role: 'One-time helper',
       projectId: 'never-alone-lunch',
+      helpLane: 'Not sure yet! (just put me where you need help)',
       task: 'Bring a friend and welcome someone to your table.',
       joinLine: 'Could I bring a friend and help welcome someone to the table for one lunch?'
     }
@@ -205,10 +237,14 @@
     activeStop: 0,
     beepIndex: 0,
     lightboxIndex: 0,
-    hype: { fire: 0, hands: 0, sparkle: 0 }
+    hype: { fire: 0, hands: 0, sparkle: 0 },
+    levelFilter: 'all',
+    selectedSchool: '',
+    selectedHelp: ''
   };
 
   let lastAnnouncedCopy = '';
+  let lastAnnouncedLinkCopy = '';
   let lastLightboxTrigger = null;
 
   /* ---------- DOM REFERENCES ---------- */
@@ -265,6 +301,29 @@
   const copyBtn = document.getElementById('copy-message-btn');
   const copyStatus = document.getElementById('copy-status');
   const confettiStage = document.getElementById('confetti-stage');
+
+  // All-TCDSB Auto-Fill Sign-Up Launcher DOM references
+  const launcherSchoolCount = document.getElementById('launcher-school-count');
+  const levelFilterBtns = Array.from(document.querySelectorAll('.filter-pill[data-level-filter]'));
+  const schoolComboboxWrap = document.getElementById('school-combobox-wrap');
+  const schoolSearchInput = document.getElementById('school-search-input');
+  const schoolSearchClear = document.getElementById('school-search-clear');
+  const schoolSearchPopup = document.getElementById('school-search-popup');
+  const schoolMatchMeta = document.getElementById('school-match-meta');
+  const schoolSearchListbox = document.getElementById('school-search-listbox');
+  const schoolNoMatch = document.getElementById('school-no-match');
+  const schoolFallbackLink = document.getElementById('school-fallback-link');
+  const schoolSearchAnnouncer = document.getElementById('school-search-announcer');
+  const schoolSelect = document.getElementById('school-select');
+  const schoolOptgroupSecondary = document.getElementById('school-optgroup-secondary');
+  const schoolOptgroupElementary = document.getElementById('school-optgroup-elementary');
+  const helpLaneSelect = document.getElementById('help-lane-select');
+  const launcherStatusChip = document.getElementById('launcher-status-chip');
+  const launcherUrlPreview = document.getElementById('launcher-url-preview');
+  const launchFormBtn = document.getElementById('launch-form-btn');
+  const copyLinkBtn = document.getElementById('copy-link-btn');
+  const copyLinkStatus = document.getElementById('copy-link-status');
+  const launcherConfettiStage = document.getElementById('launcher-confetti-stage');
 
   /* ---------- MOBILE NAV AUTO-CLOSE ---------- */
   if (mobileNav) {
@@ -530,6 +589,9 @@
 
     wireRoleCardLinks(project);
     highlightProjectCard(project.id, false);
+    if (match.helpLane && HELP_LANE_SET.has(match.helpLane)) {
+      syncHelpLane(match.helpLane);
+    }
     syncJoinUI();
 
     if (announce && roleAnnouncer) {
@@ -552,6 +614,9 @@
 
     roleButtons.forEach((btn) => btn.setAttribute('aria-pressed', 'false'));
     highlightProjectCard(projectId, true);
+    if (project.helpLane && HELP_LANE_SET.has(project.helpLane)) {
+      syncHelpLane(project.helpLane);
+    }
     syncJoinUI();
 
     if (shouldScrollToJoin) {
@@ -912,9 +977,9 @@
     });
   }
 
-  function launchConfetti() {
-    if (!confettiStage || prefersReducedMotion.matches) return;
-    confettiStage.innerHTML = '';
+  function launchConfetti(targetStage = confettiStage) {
+    if (!targetStage || prefersReducedMotion.matches) return;
+    targetStage.innerHTML = '';
     const colors = ['#0038A8', '#CE1126', '#FCD116', '#081638', '#FFFFFF'];
     const count = 32;
     for (let i = 0; i < count; i++) {
@@ -929,12 +994,548 @@
       piece.style.setProperty('--tx', `${(Math.cos(angle) * dist).toFixed(0)}px`);
       piece.style.setProperty('--ty', `${(Math.sin(angle) * dist - 70).toFixed(0)}px`);
       piece.style.setProperty('--rot', `${Math.round((Math.random() - 0.5) * 600)}deg`);
-      confettiStage.appendChild(piece);
+      targetStage.appendChild(piece);
     }
     setTimeout(() => {
-      if (confettiStage) confettiStage.innerHTML = '';
+      if (targetStage) targetStage.innerHTML = '';
     }, 1050);
   }
+
+  /* =========================================================
+     ALL-TCDSB AUTO-FILL SIGN-UP LAUNCHER
+     ========================================================= */
+  const RAW_SCHOOLS = Array.isArray(window.TCDSB_SCHOOLS) ? window.TCDSB_SCHOOLS : [];
+
+  function normalizeSchoolText(str) {
+    return String(str || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/['’`]/g, '')
+      .replace(/[^a-z0-9]+/g, ' ')
+      .trim()
+      .replace(/\bsaints\b/g, 'sts')
+      .replace(/\bsaint\b/g, 'st')
+      .replace(/\bmonsignor\b/g, 'msgr')
+      .replace(/\bfather\b/g, 'fr')
+      .replace(/\bour lady\b/g, 'ol')
+      .replace(/\bii\b/g, '2')
+      .replace(/\bvi\b/g, '6')
+      .replace(/\bxxiii\b/g, '23')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  const INDEXED_SCHOOLS = RAW_SCHOOLS.map((s, idx) => {
+    const normName = normalizeSchoolText(s.name);
+    const normAliases = (Array.isArray(s.aliases) ? s.aliases : [])
+      .map(normalizeSchoolText)
+      .filter(Boolean);
+    return {
+      idx,
+      name: s.name,
+      level: s.level,
+      aliases: Array.isArray(s.aliases) ? s.aliases : [],
+      normName,
+      normWords: normName.split(' '),
+      normAliases
+    };
+  });
+
+  function schoolMatchesLevelFilter(school, filter) {
+    if (filter === 'Secondary') {
+      return school.level === 'Secondary' || school.level === 'Combined';
+    }
+    if (filter === 'Elementary') {
+      return school.level === 'Elementary' || school.level === 'Combined';
+    }
+    return true;
+  }
+
+  function scoreSchoolMatch(school, normQuery, queryWords) {
+    if (!normQuery) return 0;
+    const levelBonus = school.level === 'Secondary' ? 80 : (school.level === 'Combined' ? 70 : 0);
+
+    // 1. Exact official name match
+    if (school.normName === normQuery) return 1400 + levelBonus;
+
+    // 2. Exact alias match (e.g. "jp2", "pope", "mpj", "soc")
+    if (school.normAliases.some((a) => a === normQuery)) {
+      return 1250 + levelBonus;
+    }
+
+    // 3. Name prefix match (e.g. "st", "st john paul", "st mary", "cardinal leger")
+    if (school.normName.startsWith(normQuery)) {
+      // For short queries like "st" or "st.", Secondary/Combined schools rank clearly ahead
+      if (normQuery.length <= 3) {
+        return 1020 + levelBonus * 2;
+      }
+      return 1120 + levelBonus;
+    }
+
+    // 4. Alias prefix match (e.g. "john paul", "percy", "mother teresa")
+    if (school.normAliases.some((a) => a.startsWith(normQuery))) {
+      return 940 + levelBonus;
+    }
+
+    // 5. Any word in name starts with query (e.g. "mcluhan", "libermann", "romero")
+    if (queryWords.length === 1 && school.normWords.some((w) => w.startsWith(normQuery))) {
+      return 840 + levelBonus;
+    }
+
+    // 6. All query words match name or any alias (order-flexible)
+    const haystack = `${school.normName} ${school.normAliases.join(' ')}`;
+    const allWordsPresent = queryWords.every((w) => haystack.includes(w));
+    if (allWordsPresent) {
+      const allWordPrefix = queryWords.every((w) =>
+        school.normWords.some((nw) => nw.startsWith(w)) ||
+        school.normAliases.some((a) => a.split(' ').some((aw) => aw.startsWith(w)))
+      );
+      return (allWordPrefix ? 760 : 620) + levelBonus;
+    }
+
+    return 0;
+  }
+
+  function searchSchools(rawQuery, filter) {
+    const normQuery = normalizeSchoolText(rawQuery);
+    if (!normQuery) return [];
+    const queryWords = normQuery.split(' ').filter(Boolean);
+    const scored = [];
+    for (let i = 0; i < INDEXED_SCHOOLS.length; i++) {
+      const school = INDEXED_SCHOOLS[i];
+      if (!schoolMatchesLevelFilter(school, filter)) continue;
+      const score = scoreSchoolMatch(school, normQuery, queryWords);
+      if (score > 0) {
+        scored.push({ school, score });
+      }
+    }
+    scored.sort((a, b) => {
+      if (b.score !== a.score) return b.score - a.score;
+      return a.school.name.localeCompare(b.school.name, 'en', { sensitivity: 'base' });
+    });
+    return scored.map((item) => item.school);
+  }
+
+  function buildPrefilledFormUrl(schoolValue, helpValue) {
+    const params = [];
+    const cleanSchool = (schoolValue || '').trim();
+    const cleanHelp = (helpValue || '').trim();
+
+    // CRITICAL: Omit schoolEntryId completely when empty or "__other__"
+    if (cleanSchool && cleanSchool !== FORM_CONFIG.otherValue) {
+      params.push(`${FORM_CONFIG.schoolEntryId}=${encodeURIComponent(cleanSchool)}`);
+    }
+    if (cleanHelp && HELP_LANE_SET.has(cleanHelp)) {
+      params.push(`${FORM_CONFIG.helpEntryId}=${encodeURIComponent(cleanHelp)}`);
+    }
+
+    if (params.length === 0) {
+      return FORM_CONFIG.baseUrl;
+    }
+    return `${FORM_CONFIG.baseUrl}?usp=pp_url&${params.join('&')}`;
+  }
+
+  function getLevelBadgeMeta(level) {
+    if (level === 'Secondary') return { label: 'High School', cls: 'badge-secondary' };
+    if (level === 'Combined') return { label: 'Elem + High', cls: 'badge-combined' };
+    return { label: 'Elementary', cls: 'badge-elementary' };
+  }
+
+  function populateSchoolDropdown() {
+    if (!schoolSelect || !schoolOptgroupSecondary || !schoolOptgroupElementary) return;
+
+    const currentVal = state.selectedSchool;
+    schoolOptgroupSecondary.innerHTML = '';
+    schoolOptgroupElementary.innerHTML = '';
+
+    const secondaryList = [];
+    const elementaryList = [];
+
+    INDEXED_SCHOOLS.forEach((s) => {
+      if (s.level === 'Secondary' || s.level === 'Combined') {
+        if (state.levelFilter === 'all' || state.levelFilter === 'Secondary') {
+          secondaryList.push(s);
+        } else if (state.levelFilter === 'Elementary' && s.level === 'Combined') {
+          elementaryList.push(s);
+        }
+      } else if (s.level === 'Elementary') {
+        if (state.levelFilter === 'all' || state.levelFilter === 'Elementary') {
+          elementaryList.push(s);
+        }
+      }
+    });
+
+    secondaryList.sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
+    elementaryList.sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
+
+    secondaryList.forEach((s) => {
+      const opt = document.createElement('option');
+      opt.value = s.name;
+      opt.textContent = s.level === 'Combined' ? `${s.name} (Elem + High)` : s.name;
+      schoolOptgroupSecondary.appendChild(opt);
+    });
+
+    elementaryList.forEach((s) => {
+      const opt = document.createElement('option');
+      opt.value = s.name;
+      opt.textContent = s.level === 'Combined' ? `${s.name} (Elem + High)` : s.name;
+      schoolOptgroupElementary.appendChild(opt);
+    });
+
+    schoolOptgroupSecondary.hidden = secondaryList.length === 0;
+    schoolOptgroupElementary.hidden = elementaryList.length === 0;
+
+    // Preserve currently selected school even if filter changed
+    const hasMatch = Array.from(schoolSelect.options).some((o) => o.value === currentVal);
+    if (currentVal && !hasMatch && currentVal !== FORM_CONFIG.otherValue) {
+      const found = INDEXED_SCHOOLS.find((s) => s.name === currentVal);
+      if (found) {
+        const opt = document.createElement('option');
+        opt.value = found.name;
+        opt.textContent = found.name;
+        const targetGroup = found.level === 'Elementary' ? schoolOptgroupElementary : schoolOptgroupSecondary;
+        targetGroup.hidden = false;
+        targetGroup.appendChild(opt);
+      }
+    }
+    schoolSelect.value = currentVal;
+  }
+
+  function syncHelpLane(helpLaneValue) {
+    const valid = helpLaneValue && HELP_LANE_SET.has(helpLaneValue) ? helpLaneValue : '';
+    state.selectedHelp = valid;
+    if (helpLaneSelect) {
+      helpLaneSelect.value = valid;
+    }
+    syncLauncherUI();
+  }
+
+  function syncLauncherUI() {
+    const finalUrl = buildPrefilledFormUrl(state.selectedSchool, state.selectedHelp);
+    const otherFallbackUrl = buildPrefilledFormUrl(FORM_CONFIG.otherValue, state.selectedHelp);
+
+    if (launcherUrlPreview) launcherUrlPreview.textContent = finalUrl;
+    if (launchFormBtn) launchFormBtn.href = finalUrl;
+    if (schoolFallbackLink) schoolFallbackLink.href = otherFallbackUrl;
+
+    if (launcherStatusChip) {
+      if (state.selectedSchool === FORM_CONFIG.otherValue) {
+        launcherStatusChip.textContent = 'Ready — you’ll type your school on the form';
+        launcherStatusChip.className = 'launcher-status-chip is-ready';
+      } else if (state.selectedSchool) {
+        const shortName = state.selectedSchool
+          .replace(/\s+Catholic\s+(Secondary|High|Elementary)\s+School$/i, '')
+          .replace(/\s+Catholic\s+School$/i, '')
+          .replace(/\s+Catholic\s+Academy$/i, '');
+        launcherStatusChip.textContent = `Ready — auto-fills ${shortName}`;
+        launcherStatusChip.className = 'launcher-status-chip is-ready';
+      } else if (state.selectedHelp) {
+        launcherStatusChip.textContent = 'Ready — auto-fills your help lane';
+        launcherStatusChip.className = 'launcher-status-chip is-ready';
+      } else {
+        launcherStatusChip.textContent = 'Ready — pick a school to pre-fill, or open blank';
+        launcherStatusChip.className = 'launcher-status-chip';
+      }
+    }
+
+    if (schoolSearchClear && schoolSearchInput) {
+      const hasContent = Boolean(schoolSearchInput.value.trim() || state.selectedSchool);
+      schoolSearchClear.hidden = !hasContent;
+    }
+
+    if (copyLinkStatus) {
+      copyLinkStatus.textContent = '';
+      copyLinkStatus.className = 'copy-status copy-status-dark';
+    }
+  }
+
+  // Combobox pop-up state
+  const MAX_POPUP_ITEMS = 16;
+  let currentMatches = [];
+  let activeOptionIndex = -1;
+  let announceSearchTimer = null;
+
+  function closeSchoolPopup() {
+    if (schoolSearchPopup) schoolSearchPopup.hidden = true;
+    if (schoolSearchInput) {
+      schoolSearchInput.setAttribute('aria-expanded', 'false');
+      schoolSearchInput.setAttribute('aria-activedescendant', '');
+    }
+    activeOptionIndex = -1;
+  }
+
+  function setActiveOption(newIndex) {
+    if (!schoolSearchListbox) return;
+    const options = Array.from(schoolSearchListbox.querySelectorAll('.school-option'));
+    if (options.length === 0) {
+      activeOptionIndex = -1;
+      if (schoolSearchInput) schoolSearchInput.setAttribute('aria-activedescendant', '');
+      return;
+    }
+    const clamped = ((newIndex % options.length) + options.length) % options.length;
+    activeOptionIndex = clamped;
+    options.forEach((opt, i) => {
+      opt.classList.toggle('is-active', i === clamped);
+    });
+    const activeEl = options[clamped];
+    if (activeEl) {
+      if (schoolSearchInput) schoolSearchInput.setAttribute('aria-activedescendant', activeEl.id);
+      activeEl.scrollIntoView({ block: 'nearest' });
+    }
+  }
+
+  function selectSchoolFromPicker(schoolName) {
+    state.selectedSchool = schoolName;
+    if (schoolSearchInput) {
+      schoolSearchInput.value = schoolName === FORM_CONFIG.otherValue ? '' : schoolName;
+    }
+    populateSchoolDropdown();
+    if (schoolSelect) schoolSelect.value = schoolName;
+    closeSchoolPopup();
+    syncLauncherUI();
+  }
+
+  function renderSchoolPopup(rawQuery) {
+    if (!schoolSearchPopup || !schoolSearchListbox || !schoolMatchMeta || !schoolNoMatch || !schoolSearchInput) return;
+
+    const trimmed = (rawQuery || '').trim();
+    if (!trimmed) {
+      currentMatches = [];
+      schoolSearchListbox.innerHTML = '';
+      closeSchoolPopup();
+      return;
+    }
+
+    const matches = searchSchools(trimmed, state.levelFilter);
+    currentMatches = matches.slice(0, MAX_POPUP_ITEMS);
+    activeOptionIndex = -1;
+    schoolSearchInput.setAttribute('aria-activedescendant', '');
+    schoolSearchListbox.innerHTML = '';
+
+    if (matches.length === 0) {
+      schoolMatchMeta.textContent = `0 TCDSB matches for “${trimmed}”`;
+      schoolSearchListbox.hidden = true;
+      schoolNoMatch.hidden = false;
+      syncLauncherUI();
+    } else {
+      schoolSearchListbox.hidden = false;
+      schoolNoMatch.hidden = true;
+      schoolMatchMeta.textContent = matches.length > MAX_POPUP_ITEMS
+        ? `Showing ${MAX_POPUP_ITEMS} of ${matches.length} matches — keep typing to narrow`
+        : `${matches.length} matching TCDSB ${matches.length === 1 ? 'school' : 'schools'}`;
+
+      const frag = document.createDocumentFragment();
+      currentMatches.forEach((school, idx) => {
+        const li = document.createElement('li');
+        li.id = `school-opt-${idx}`;
+        li.className = 'school-option';
+        li.setAttribute('role', 'option');
+        li.setAttribute('aria-selected', state.selectedSchool === school.name ? 'true' : 'false');
+        li.dataset.schoolName = school.name;
+
+        const nameSpan = document.createElement('span');
+        nameSpan.className = 'school-option-name';
+        nameSpan.textContent = school.name;
+
+        const badgeMeta = getLevelBadgeMeta(school.level);
+        const badgeSpan = document.createElement('span');
+        badgeSpan.className = `school-level-badge ${badgeMeta.cls}`;
+        badgeSpan.textContent = badgeMeta.label;
+
+        li.appendChild(nameSpan);
+        li.appendChild(badgeSpan);
+
+        li.addEventListener('mousedown', (e) => {
+          e.preventDefault();
+          selectSchoolFromPicker(school.name);
+        });
+        li.addEventListener('click', () => {
+          selectSchoolFromPicker(school.name);
+        });
+
+        frag.appendChild(li);
+      });
+      schoolSearchListbox.appendChild(frag);
+    }
+
+    schoolSearchPopup.hidden = false;
+    schoolSearchInput.setAttribute('aria-expanded', 'true');
+
+    // Debounced screen-reader announcement per Modern Web Guidance
+    clearTimeout(announceSearchTimer);
+    announceSearchTimer = setTimeout(() => {
+      if (!schoolSearchAnnouncer) return;
+      if (matches.length === 0) {
+        schoolSearchAnnouncer.textContent = 'No TCDSB matches found. Use the fallback button to open the form and type your school.';
+      } else {
+        schoolSearchAnnouncer.textContent = `${matches.length} matching TCDSB ${matches.length === 1 ? 'school' : 'schools'}. Use arrow keys to browse.`;
+      }
+    }, 240);
+  }
+
+  // Wire up level filter pills
+  levelFilterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.levelFilter = btn.dataset.levelFilter || 'all';
+      levelFilterBtns.forEach((b) => {
+        b.setAttribute('aria-pressed', b.dataset.levelFilter === state.levelFilter ? 'true' : 'false');
+      });
+      populateSchoolDropdown();
+      if (schoolSearchInput && schoolSearchInput.value.trim()) {
+        renderSchoolPopup(schoolSearchInput.value);
+      }
+    });
+  });
+
+  // Wire up combobox search input
+  if (schoolSearchInput) {
+    schoolSearchInput.addEventListener('input', () => {
+      const val = schoolSearchInput.value;
+      if (!val.trim()) {
+        if (state.selectedSchool && state.selectedSchool !== FORM_CONFIG.otherValue) {
+          state.selectedSchool = '';
+          if (schoolSelect) schoolSelect.value = '';
+        }
+        closeSchoolPopup();
+        syncLauncherUI();
+        return;
+      }
+      renderSchoolPopup(val);
+      if (schoolSearchClear) schoolSearchClear.hidden = false;
+    });
+
+    schoolSearchInput.addEventListener('focus', () => {
+      const val = schoolSearchInput.value.trim();
+      if (val && val !== state.selectedSchool) {
+        renderSchoolPopup(val);
+      }
+    });
+
+    schoolSearchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (schoolSearchPopup && schoolSearchPopup.hidden && schoolSearchInput.value.trim()) {
+          renderSchoolPopup(schoolSearchInput.value);
+        }
+        if (currentMatches.length > 0) {
+          setActiveOption(activeOptionIndex + 1);
+        }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (currentMatches.length > 0) {
+          setActiveOption(activeOptionIndex <= 0 ? currentMatches.length - 1 : activeOptionIndex - 1);
+        }
+      } else if (e.key === 'Enter') {
+        // IME-safe Enter handling per Modern Web Guidance
+        if (e.isComposing || e.keyCode === 229) return;
+        if (schoolSearchPopup && !schoolSearchPopup.hidden && currentMatches.length > 0) {
+          e.preventDefault();
+          const chosen = currentMatches[activeOptionIndex >= 0 ? activeOptionIndex : 0];
+          if (chosen) selectSchoolFromPicker(chosen.name);
+        }
+      } else if (e.key === 'Escape') {
+        if (schoolSearchPopup && !schoolSearchPopup.hidden) {
+          e.preventDefault();
+          closeSchoolPopup();
+        }
+      }
+    });
+  }
+
+  // Clear search button
+  if (schoolSearchClear) {
+    schoolSearchClear.addEventListener('click', () => {
+      state.selectedSchool = '';
+      if (schoolSearchInput) {
+        schoolSearchInput.value = '';
+        schoolSearchInput.focus();
+      }
+      if (schoolSelect) schoolSelect.value = '';
+      closeSchoolPopup();
+      syncLauncherUI();
+    });
+  }
+
+  // Zero-match fallback link: selects "__other__", updates status & URL, and opens form cleanly in new tab
+  if (schoolFallbackLink) {
+    schoolFallbackLink.addEventListener('click', () => {
+      state.selectedSchool = FORM_CONFIG.otherValue;
+      populateSchoolDropdown();
+      if (schoolSelect) schoolSelect.value = FORM_CONFIG.otherValue;
+      if (schoolSearchInput) schoolSearchInput.value = '';
+      closeSchoolPopup();
+      syncLauncherUI();
+    });
+  }
+
+  // Close pop-up when clicking outside combobox
+  document.addEventListener('click', (e) => {
+    if (schoolComboboxWrap && !schoolComboboxWrap.contains(e.target)) {
+      closeSchoolPopup();
+    }
+  });
+
+  // Sync alphabetical dropdown -> search bar & URL
+  if (schoolSelect) {
+    schoolSelect.addEventListener('change', () => {
+      const val = schoolSelect.value;
+      state.selectedSchool = val;
+      if (schoolSearchInput) {
+        schoolSearchInput.value = val && val !== FORM_CONFIG.otherValue ? val : '';
+      }
+      closeSchoolPopup();
+      syncLauncherUI();
+    });
+  }
+
+  // Sync Q4 help lane dropdown -> URL
+  if (helpLaneSelect) {
+    helpLaneSelect.addEventListener('change', () => {
+      state.selectedHelp = helpLaneSelect.value;
+      syncLauncherUI();
+    });
+  }
+
+  // Copy Link for a Friend (reuses honest clipboard + success-only Filipino-flag confetti burst)
+  function announceLinkCopy(message, isSuccess) {
+    if (!copyLinkStatus) return;
+    let msg = message;
+    if (msg === lastAnnouncedLinkCopy) msg += '\u00A0';
+    lastAnnouncedLinkCopy = msg;
+    copyLinkStatus.textContent = '';
+    copyLinkStatus.className = `copy-status copy-status-dark ${isSuccess ? 'is-success' : 'is-error'}`;
+    requestAnimationFrame(() => {
+      copyLinkStatus.textContent = msg;
+    });
+  }
+
+  if (copyLinkBtn) {
+    copyLinkBtn.addEventListener('click', async () => {
+      const urlToCopy = buildPrefilledFormUrl(state.selectedSchool, state.selectedHelp);
+      if (!urlToCopy) return;
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        try {
+          await navigator.clipboard.writeText(urlToCopy);
+          announceLinkCopy('Link copied! Share it with a friend!', true);
+          launchConfetti(launcherConfettiStage);
+          return;
+        } catch {
+          // Honest fallback — zero confetti on failure
+        }
+      }
+
+      announceLinkCopy('Could not copy automatically—select the link above to copy it.', false);
+    });
+  }
+
+  if (launcherSchoolCount) {
+    launcherSchoolCount.textContent = `${INDEXED_SCHOOLS.length} TCDSB schools loaded`;
+  }
+
+  populateSchoolDropdown();
+  syncLauncherUI();
 
   function announceCopy(message, isSuccess) {
     if (!copyStatus) return;

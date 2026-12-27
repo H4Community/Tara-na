@@ -81,15 +81,51 @@
         <g transform="translate(41, 7) rotate(12 9 10) scale(0.78)"><use href="#icon-star" /></g>
       </g>
 
-      <!-- Glowing Filipino Parol Lantern -->
-      <g id="icon-parol">
-        <line x1="40" y1="0" x2="40" y2="14" stroke="#FCD116" stroke-width="2.5" />
-        <circle cx="40" cy="48" r="34" fill="#CE1126" stroke="#FCD116" stroke-width="3.5" />
-        <circle cx="40" cy="48" r="27" fill="none" stroke="#FFF4C2" stroke-width="1.5" stroke-dasharray="4 4" />
-        <g transform="translate(17, 26) scale(1.9)"><use href="#icon-star" /></g>
-        <polygon points="24,80 18,112 28,104 32,82" fill="#FCD116" stroke="#081638" stroke-width="1.2" />
-        <polygon points="56,80 62,112 52,104 48,82" fill="#FFFFFF" stroke="#081638" stroke-width="1.2" />
-        <polygon points="36,82 40,108 44,82" fill="#0038A8" stroke="#081638" stroke-width="1.2" />
+      <!-- Rich Geometric Filipino Star Parol Lantern (V4 Festival Art) -->
+      <radialGradient id="parol-aura" cx="50%" cy="42%" r="50%">
+        <stop offset="0%" stop-color="#FCD116" stop-opacity="0.58" />
+        <stop offset="55%" stop-color="#FCD116" stop-opacity="0.18" />
+        <stop offset="100%" stop-color="#FCD116" stop-opacity="0" />
+      </radialGradient>
+      <g id="icon-parol-art">
+        <!-- Soft radiating gold aura -->
+        <circle cx="60" cy="68" r="56" fill="url(#parol-aura)" />
+        <!-- Hanging gold cord & top finial -->
+        <line x1="60" y1="0" x2="60" y2="18" stroke="#FCD116" stroke-width="3" stroke-linecap="round" />
+        <circle cx="60" cy="18" r="4" fill="#FCD116" stroke="#081638" stroke-width="1.5" />
+        <!-- Flowing fiesta tassels (layered geometric paper tails) -->
+        <g stroke="#081638" stroke-width="1.5" stroke-linejoin="round">
+          <polygon points="36,112 22,162 34,151 43,166 48,116" fill="#FCD116" />
+          <polygon points="84,112 98,162 86,151 77,166 72,116" fill="#CE1126" />
+          <polygon points="51,116 48,172 60,159 72,172 69,116" fill="#0038A8" />
+          <polygon points="56,118 55,154 60,147 65,154 64,118" fill="#FFF8E6" />
+        </g>
+        <!-- Outer bamboo/capiz ring + scalloped festival frame -->
+        <circle cx="60" cy="68" r="46" fill="#081638" stroke="#FCD116" stroke-width="3.6" />
+        <circle cx="60" cy="68" r="40" fill="#CE1126" stroke="#FFF4C2" stroke-width="1.8" stroke-dasharray="6 4" />
+        <circle cx="60" cy="68" r="32" fill="#0038A8" stroke="#FCD116" stroke-width="1.8" />
+        <!-- Secondary 8-ray sunburst filigree behind main star -->
+        <g fill="#FFF4C2" opacity="0.88">
+          <polygon points="60,26 63.5,58 56.5,58" />
+          <polygon points="60,26 63.5,58 56.5,58" transform="rotate(45 60 68)" />
+          <polygon points="60,26 63.5,58 56.5,58" transform="rotate(90 60 68)" />
+          <polygon points="60,26 63.5,58 56.5,58" transform="rotate(135 60 68)" />
+          <polygon points="60,26 63.5,58 56.5,58" transform="rotate(180 60 68)" />
+          <polygon points="60,26 63.5,58 56.5,58" transform="rotate(225 60 68)" />
+          <polygon points="60,26 63.5,58 56.5,58" transform="rotate(270 60 68)" />
+          <polygon points="60,26 63.5,58 56.5,58" transform="rotate(315 60 68)" />
+        </g>
+        <!-- Main faceted 5-point Capiz star -->
+        <polygon points="60,24 70.5,53 101,54.5 77,73 85,102 60,85 35,102 43,73 19,54.5 49.5,53" fill="#FCD116" stroke="#081638" stroke-width="2.2" stroke-linejoin="round" />
+        <!-- Geometric inner capiz highlight facets -->
+        <polygon points="60,24 60,68 49.5,53" fill="#FFF8D6" opacity="0.72" />
+        <polygon points="101,54.5 60,68 70.5,53" fill="#FFF8D6" opacity="0.65" />
+        <polygon points="85,102 60,68 77,73" fill="#E5A800" opacity="0.55" />
+        <polygon points="35,102 60,68 43,73" fill="#FFF8D6" opacity="0.45" />
+        <polygon points="19,54.5 60,68 49.5,53" fill="#E5A800" opacity="0.5" />
+        <!-- Glowing center rosette -->
+        <circle cx="60" cy="68" r="10.5" fill="#CE1126" stroke="#081638" stroke-width="2" />
+        <circle cx="60" cy="68" r="5" fill="#FFF8E6" />
       </g>
     </defs>
   </svg>
@@ -683,6 +719,28 @@
               </div>
             </li>
           </ol>
+
+          <!-- Lightweight Desktop Editorial Milestone Markers (balances alternating S-curve tracks) -->
+          <div class="roadmap-marker marker-row-0 is-current" data-marker-index="0" aria-hidden="true">
+            <span class="marker-num">01</span>
+            <span class="marker-stamp"><svg width="14" height="14" viewBox="0 0 24 24"><use href="#icon-star" /></svg> JAN · KICKOFF</span>
+          </div>
+          <div class="roadmap-marker marker-row-1" data-marker-index="1" aria-hidden="true">
+            <span class="marker-num">02</span>
+            <span class="marker-stamp"><svg width="14" height="14" viewBox="0 0 24 24"><use href="#icon-star" /></svg> FEB · BUILD</span>
+          </div>
+          <div class="roadmap-marker marker-row-2" data-marker-index="2" aria-hidden="true">
+            <span class="marker-num">03</span>
+            <span class="marker-stamp"><svg width="14" height="14" viewBox="0 0 24 24"><use href="#icon-star" /></svg> MAR · SHARE</span>
+          </div>
+          <div class="roadmap-marker marker-row-3" data-marker-index="3" aria-hidden="true">
+            <span class="marker-num">04</span>
+            <span class="marker-stamp"><svg width="14" height="14" viewBox="0 0 24 24"><use href="#icon-star" /></svg> APR · LEAD</span>
+          </div>
+          <div class="roadmap-marker marker-row-4" data-marker-index="4" aria-hidden="true">
+            <span class="marker-num">05</span>
+            <span class="marker-stamp marker-stamp-gold"><svg width="14" height="14" viewBox="0 0 24 24"><use href="#icon-star" /></svg> SPRING · FINALE</span>
+          </div>
         </div>
 
         <p id="roadmap-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></p>
@@ -710,6 +768,7 @@
             </p>
           </div>
           <div class="projects-toolbar">
+            <span class="toolbar-hint">Can’t decide?</span>
             <button type="button" id="surprise-btn" class="btn btn-gold btn-surprise">
               <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-star" /></svg>
               <span>Surprise me</span>
@@ -1153,16 +1212,18 @@
         </svg>
       </div>
 
+      <!-- Hanging Geometric Filipino Star Parol Lanterns (Framed Upper Corners) -->
+      <div class="concert-parol-frame" aria-hidden="true">
+        <svg class="parol-art parol-art-left" width="92" height="136" viewBox="0 0 120 176"><use href="#icon-parol-art" /></svg>
+        <svg class="parol-art parol-art-right" width="92" height="136" viewBox="0 0 120 176"><use href="#icon-parol-art" /></svg>
+      </div>
+
       <div class="container concert-content">
-        <!-- Left: Celebration Callout flanked by 2 gently glowing Parol lanterns -->
+        <!-- Left: Celebration Callout -->
         <div class="concert-copy reveal">
-          <div class="concert-parol-row" aria-hidden="true">
-            <svg class="parol-lantern parol-left" width="54" height="76" viewBox="0 0 80 116"><use href="#icon-parol" /></svg>
-            <div class="concert-stars-badge">
-              <svg class="twinkle-stars" width="66" height="30" viewBox="0 0 60 28"><use href="#icon-three-stars" /></svg>
-              <span class="concert-date-tag">Late April or May 2027</span>
-            </div>
-            <svg class="parol-lantern parol-right" width="54" height="76" viewBox="0 0 80 116"><use href="#icon-parol" /></svg>
+          <div class="concert-stars-badge">
+            <svg class="twinkle-stars" width="66" height="30" viewBox="0 0 60 28" aria-hidden="true"><use href="#icon-three-stars" /></svg>
+            <span class="concert-date-tag">Late April or May 2027</span>
           </div>
 
           <h2 id="celebrate-heading" class="celebrate-title">
@@ -1220,18 +1281,18 @@
     </section>
 
     <!-- =======================================================
-         SECTION 6B: JOIN IN — ALL-TCDSB AUTO-FILL LAUNCHER + COPY CARD
+         SECTION 6B: JOIN IN — BALANCED ALL-TCDSB LAUNCHER + COMPACT DRAWER
          ======================================================= -->
     <section id="join" class="section section-gold-band" aria-labelledby="join-heading">
       <div class="container">
         <div class="join-section-header reveal">
           <h2 id="join-heading" class="section-title">Join in</h2>
           <p class="section-lead">
-            Sign up in 1 minute with your school already filled in—or grab a ready-to-send message to bring a friend, club rep, or teacher along.
+            Pick your school below to open a pre-filled 1-minute sign-up form—no experience, account, or login required.
           </p>
         </div>
 
-        <!-- Primary Navy Festival Card: All-TCDSB Auto-Fill Sign-Up Launcher -->
+        <!-- Primary Navy Festival Card: Balanced 3-Row All-TCDSB Sign-Up Launcher -->
         <div class="signup-launcher-card reveal" id="signup-launcher">
           <div class="confetti-stage" id="launcher-confetti-stage" aria-hidden="true"></div>
 
@@ -1242,16 +1303,16 @@
             </div>
             <h3 class="launcher-title">Launch Your School’s Sign-Up Form</h3>
             <p class="launcher-sub">
-              Pick your TCDSB school and how you want to help. We’ll pre-fill your Google Form automatically—no account or login needed. Not at a TCDSB school? You can still sign up!
+              Pick your TCDSB school and how you want to help. We’ll pre-fill your Google Form automatically—not at a TCDSB school? You can still sign up!
             </p>
           </div>
 
           <div class="launcher-grid">
-            <!-- Step 1: Smart TCDSB School Picker -->
-            <div class="launcher-step-block">
+            <!-- Top Row Left: 1. YOUR TCDSB SCHOOL -->
+            <div class="launcher-step-block launcher-col-school">
               <div class="launcher-step-heading">
                 <span class="launcher-step-num" aria-hidden="true">1</span>
-                <span class="launcher-step-label">Pick your school</span>
+                <span class="launcher-step-label">Your TCDSB School</span>
               </div>
 
               <!-- Level Quick-Filter Pills -->
@@ -1334,11 +1395,11 @@
               </div>
             </div>
 
-            <!-- Step 2: How do you want to help? + Live Link Preview + CTAs -->
-            <div class="launcher-step-block launcher-step-launch">
+            <!-- Top Row Right: 2. HOW DO YOU WANT TO HELP? + Reassuring Helper Card -->
+            <div class="launcher-step-block launcher-col-help">
               <div class="launcher-step-heading">
                 <span class="launcher-step-num" aria-hidden="true">2</span>
-                <span class="launcher-step-label">How do you want to help?</span>
+                <span class="launcher-step-label">How Do You Want to Help?</span>
               </div>
 
               <div class="launcher-field-group">
@@ -1360,20 +1421,38 @@
                 </div>
               </div>
 
-              <!-- Live Pre-Filled Link Preview -->
-              <div class="launcher-preview-box">
-                <div class="launcher-preview-top">
-                  <span class="preview-label">Your sign-up link</span>
-                  <span id="launcher-status-chip" class="launcher-status-chip" role="status" aria-live="polite">
-                    Ready — pick a school to pre-fill, or open blank
-                  </span>
+              <!-- Balanced Reassurance & Matched-Lane Helper Card -->
+              <div class="launcher-lane-helper" id="launcher-lane-helper">
+                <div class="lane-helper-top">
+                  <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-star" /></svg>
+                  <span id="lane-helper-badge" class="lane-helper-badge">Quick 1-Minute Sign-Up</span>
                 </div>
-                <div class="launcher-url-display" id="launcher-url-preview" aria-label="Live pre-filled Google Form URL">
-                  https://docs.google.com/forms/d/e/1FAIpQLSdl0Vq2Zc60rJVLegUBwUenpOoGolsBFTiqgghYgF4BqR9ZdA/viewform
-                </div>
+                <p id="lane-helper-text" class="lane-helper-text">
+                  No experience needed. Pick your school and tap the yellow button to finish in under 1 minute.
+                </p>
+                <ul class="lane-helper-chips" aria-label="Sign-up highlights">
+                  <li>Help once or every week</li>
+                  <li>All grades welcome</li>
+                  <li>No Google login needed</li>
+                </ul>
               </div>
+            </div>
 
-              <!-- Action Buttons -->
+            <!-- Middle Row (Full-Width 1 / -1): Live Pre-Filled Link Preview -->
+            <div class="launcher-full-row launcher-preview-box">
+              <div class="launcher-preview-top">
+                <span class="preview-label">Pre-filled sign-up link</span>
+                <span id="launcher-status-chip" class="launcher-status-chip" role="status" aria-live="polite">
+                  Pre-filled sign-up link ready
+                </span>
+              </div>
+              <div class="launcher-url-display" id="launcher-url-preview" aria-label="Live pre-filled Google Form URL">
+                https://docs.google.com/forms/d/e/1FAIpQLSdl0Vq2Zc60rJVLegUBwUenpOoGolsBFTiqgghYgF4BqR9ZdA/viewform
+              </div>
+            </div>
+
+            <!-- Bottom Row (Full-Width 1 / -1): Prominent Gold CTA + Secondary Copy Button -->
+            <div class="launcher-full-row launcher-actions-wrap">
               <div class="launcher-actions">
                 <a
                   id="launch-form-btn"
@@ -1407,65 +1486,74 @@
           </p>
         </div>
 
-        <!-- Secondary Row: Talk to Someone at School + Ready-to-Copy Message Card -->
-        <div class="join-layout join-layout-secondary">
-          <div class="join-instructions reveal">
-            <h3 class="join-sub-heading">Prefer to start in person at school?</h3>
-            <p class="join-sub-lead">
-              You can also bring a quick message straight to a student rep, friend, or teacher advisor.
-            </p>
+        <!-- Compact Collapsible In-Person Script Drawer (Closed by Default) -->
+        <details class="in-person-drawer reveal" id="in-person-drawer">
+          <summary class="in-person-drawer-summary">
+            <span class="drawer-summary-text">Not ready for the form yet? Get a quick script to message a friend, club rep, or teacher</span>
+            <span class="drawer-summary-arrow" aria-hidden="true">↓</span>
+          </summary>
 
-            <div class="join-steps">
-              <div class="join-step">
-                <span class="step-num" aria-hidden="true">1</span>
-                <div>
-                  <h4>If your school has a Filipino club</h4>
-                  <p>Talk to your school’s Filipino club representative and show them your message—or read it out at the next meeting.</p>
+          <div class="in-person-drawer-body">
+            <div class="join-layout join-layout-secondary">
+              <div class="join-instructions">
+                <h3 class="join-sub-heading">Prefer to start in person at school?</h3>
+                <p class="join-sub-lead">
+                  Bring a quick message straight to a student rep, friend, or teacher advisor.
+                </p>
+
+                <div class="join-steps">
+                  <div class="join-step">
+                    <span class="step-num" aria-hidden="true">1</span>
+                    <div>
+                      <h4>If your school has a Filipino club</h4>
+                      <p>Talk to your school’s Filipino club representative and show them your message—or read it out at the next meeting.</p>
+                    </div>
+                  </div>
+                  <div class="join-step">
+                    <span class="step-num" aria-hidden="true">2</span>
+                    <div>
+                      <h4>If your school doesn’t have a club yet</h4>
+                      <p>Ask a teacher you trust to help connect you with TCDSB’s Tara Na network. Even two students and one teacher can start.</p>
+                    </div>
+                  </div>
                 </div>
               </div>
-              <div class="join-step">
-                <span class="step-num" aria-hidden="true">2</span>
-                <div>
-                  <h4>If your school doesn’t have a club yet</h4>
-                  <p>Ask a teacher you trust to help connect you with TCDSB’s Tara Na network. Even two students and one teacher can start.</p>
+
+              <div class="join-card" id="join-card">
+                <div class="confetti-stage" id="confetti-stage" aria-hidden="true"></div>
+
+                <div class="join-card-top">
+                  <span id="join-context-badge" class="join-badge">Tailored for: One-time helper · Never Alone Lunch</span>
+                  <button type="button" id="reset-join-btn" class="btn-link-reset">Reset to general</button>
                 </div>
+
+                <div class="tone-switcher" role="group" aria-label="Choose who you are messaging">
+                  <button type="button" class="tone-pill" data-tone="rep" aria-pressed="true">Ask Club Rep</button>
+                  <button type="button" class="tone-pill" data-tone="friend" aria-pressed="false">Text a Friend</button>
+                  <button type="button" class="tone-pill" data-tone="teacher" aria-pressed="false">Ask a Teacher</button>
+                </div>
+
+                <label for="join-message" class="join-label">Ready-to-use message (copy or show in person)</label>
+                <textarea id="join-message" class="join-textarea" readonly rows="5">Hi! I heard about Tara Na – Filipino Leading Youth and I’d like to get involved at our school—even just starting with one lunch. Who should I talk to?</textarea>
+
+                <div class="join-actions">
+                  <button type="button" id="copy-message-btn" class="btn btn-primary copy-btn">
+                    <svg class="copy-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="9" y="9" width="13" height="13" rx="2" />
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                    </svg>
+                    <span>Copy message</span>
+                  </button>
+                  <span id="copy-status" class="copy-status" role="status" aria-live="polite"></span>
+                </div>
+
+                <p class="join-privacy-note">
+                  This site does not send messages, collect your info, or save anything in your browser. Refreshing clears your picks.
+                </p>
               </div>
             </div>
           </div>
-
-          <div class="join-card reveal" id="join-card">
-            <div class="confetti-stage" id="confetti-stage" aria-hidden="true"></div>
-
-            <div class="join-card-top">
-              <span id="join-context-badge" class="join-badge">Tailored for: One-time helper · Never Alone Lunch</span>
-              <button type="button" id="reset-join-btn" class="btn-link-reset">Reset to general</button>
-            </div>
-
-            <div class="tone-switcher" role="group" aria-label="Choose who you are messaging">
-              <button type="button" class="tone-pill" data-tone="rep" aria-pressed="true">Ask Club Rep</button>
-              <button type="button" class="tone-pill" data-tone="friend" aria-pressed="false">Text a Friend</button>
-              <button type="button" class="tone-pill" data-tone="teacher" aria-pressed="false">Ask a Teacher</button>
-            </div>
-
-            <label for="join-message" class="join-label">Ready-to-use message (copy or show in person)</label>
-            <textarea id="join-message" class="join-textarea" readonly rows="5">Hi! I heard about Tara Na – Filipino Leading Youth and I’d like to get involved at our school—even just starting with one lunch. Who should I talk to?</textarea>
-
-            <div class="join-actions">
-              <button type="button" id="copy-message-btn" class="btn btn-primary copy-btn">
-                <svg class="copy-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="9" y="9" width="13" height="13" rx="2" />
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                </svg>
-                <span>Copy message</span>
-              </button>
-              <span id="copy-status" class="copy-status" role="status" aria-live="polite"></span>
-            </div>
-
-            <p class="join-privacy-note">
-              This site does not send messages, collect your info, or save anything in your browser. Refreshing clears your picks.
-            </p>
-          </div>
-        </div>
+        </details>
       </div>
     </section>
   </main>
@@ -1478,7 +1566,7 @@
         </svg>
         <div>
           <strong lang="tl">TARA NA!</strong> — Tara Na – Filipino Leading Youth
-          <p class="footer-sub">Student-led Filipino clubs network across TCDSB high schools · Local V3 preview (unpublished)</p>
+          <p class="footer-sub">Student-led Filipino clubs network across TCDSB schools · tarana.h4community.org</p>
         </div>
       </div>
       <nav aria-label="Footer" class="footer-nav">

@@ -263,6 +263,7 @@
 
   const roadmapSection = document.getElementById('roadmap');
   const roadmapStage = document.getElementById('roadmap-stage');
+  const routeRail = document.getElementById('route-rail');
   const routeGoldSvg = document.getElementById('route-svg-gold');
   const routeGoldPath = document.getElementById('route-track-gold');
   const routeJeepney = document.getElementById('route-jeepney');
@@ -272,6 +273,7 @@
   const wheelRear = document.getElementById('wheel-rear');
   const wheelFront = document.getElementById('wheel-front');
   const roadmapStops = Array.from(document.querySelectorAll('.roadmap-stop'));
+  const roadmapMarkers = Array.from(document.querySelectorAll('.roadmap-marker'));
   const stopButtons = Array.from(document.querySelectorAll('[data-stop-btn]'));
   const roadmapAnnouncer = document.getElementById('roadmap-announcer');
 
@@ -318,6 +320,8 @@
   const schoolOptgroupSecondary = document.getElementById('school-optgroup-secondary');
   const schoolOptgroupElementary = document.getElementById('school-optgroup-elementary');
   const helpLaneSelect = document.getElementById('help-lane-select');
+  const laneHelperBadge = document.getElementById('lane-helper-badge');
+  const laneHelperText = document.getElementById('lane-helper-text');
   const launcherStatusChip = document.getElementById('launcher-status-chip');
   const launcherUrlPreview = document.getElementById('launcher-url-preview');
   const launchFormBtn = document.getElementById('launch-form-btn');
@@ -520,7 +524,7 @@
         if (joinSec) {
           joinSec.scrollIntoView({ behavior: prefersReducedMotion.matches ? 'auto' : 'smooth' });
         }
-        if (joinTextarea) joinTextarea.focus({ preventScroll: true });
+        if (schoolSearchInput) schoolSearchInput.focus({ preventScroll: true });
       });
     }
   }
@@ -624,7 +628,7 @@
       if (joinSec) {
         joinSec.scrollIntoView({ behavior: prefersReducedMotion.matches ? 'auto' : 'smooth' });
       }
-      if (joinTextarea) joinTextarea.focus({ preventScroll: true });
+      if (schoolSearchInput) schoolSearchInput.focus({ preventScroll: true });
     }
   }
 
@@ -708,6 +712,10 @@
       if (btn) btn.setAttribute('aria-pressed', i === index ? 'true' : 'false');
     });
 
+    roadmapMarkers.forEach((m, i) => {
+      m.classList.toggle('is-current', i === index);
+    });
+
     if (announce && roadmapAnnouncer && roadmapStops[index]) {
       const month = roadmapStops[index].querySelector('.stop-month')?.textContent || '';
       const name = roadmapStops[index].querySelector('.stop-name')?.textContent || '';
@@ -719,10 +727,13 @@
     if (!routeGoldPath || !routeJeepney || pathLength === 0) return 0;
     const dist = progress * pathLength;
     const pt = routeGoldPath.getPointAtLength(dist);
-    const xPct = (pt.x / 180) * 100;
-    const yPct = (pt.y / 760) * 100;
-    routeJeepney.style.left = `${xPct.toFixed(2)}%`;
-    routeJeepney.style.top = `${yPct.toFixed(2)}%`;
+    const xRatio = pt.x / 180;
+    const yRatio = pt.y / 760;
+    const railW = routeRail ? routeRail.clientWidth : 180;
+    const railH = routeRail ? routeRail.clientHeight : 760;
+    const xPx = xRatio * railW;
+    const yPx = yRatio * railH;
+    routeJeepney.style.transform = `translate3d(${xPx.toFixed(1)}px, ${yPx.toFixed(1)}px, 0) translate(-50%, -50%)`;
 
     if (!prefersReducedMotion.matches) {
       // Compute subtle horizontal curve lean so Jeepney steers gently with the S-curve
@@ -741,7 +752,7 @@
       jeepneySteerShell.style.transform = 'rotate(0deg)';
     }
 
-    return yPct;
+    return yRatio * 100;
   }
 
   function applyRouteProgress(progress, isScrollDrive = false) {
@@ -1228,14 +1239,27 @@
           .replace(/\s+Catholic\s+(Secondary|High|Elementary)\s+School$/i, '')
           .replace(/\s+Catholic\s+School$/i, '')
           .replace(/\s+Catholic\s+Academy$/i, '');
-        launcherStatusChip.textContent = `Ready — auto-fills ${shortName}`;
+        launcherStatusChip.textContent = `Auto-fills ${shortName}`;
         launcherStatusChip.className = 'launcher-status-chip is-ready';
       } else if (state.selectedHelp) {
-        launcherStatusChip.textContent = 'Ready — auto-fills your help lane';
+        launcherStatusChip.textContent = 'Pre-filled sign-up link ready';
         launcherStatusChip.className = 'launcher-status-chip is-ready';
       } else {
-        launcherStatusChip.textContent = 'Ready — pick a school to pre-fill, or open blank';
+        launcherStatusChip.textContent = 'Pre-filled sign-up link ready';
         launcherStatusChip.className = 'launcher-status-chip';
+      }
+    }
+
+    if (laneHelperBadge && laneHelperText) {
+      if (state.selectedHelp) {
+        const shortLane = state.selectedHelp.split('(')[0].trim();
+        laneHelperBadge.textContent = `Matched Lane: ${shortLane}`;
+        laneHelperText.textContent =
+          'Your help lane will be pre-checked on the form—no experience needed. Pick your school and tap the yellow button to finish in under 1 minute.';
+      } else {
+        laneHelperBadge.textContent = 'Quick 1-Minute Sign-Up';
+        laneHelperText.textContent =
+          'No experience needed. Pick your school and tap the yellow button to finish in under 1 minute.';
       }
     }
 

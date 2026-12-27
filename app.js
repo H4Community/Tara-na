@@ -1561,6 +1561,380 @@
   populateSchoolDropdown();
   syncLauncherUI();
 
+  /* =========================================================
+     SECTION 7: WHO'S INVOLVED — INTERACTIVE ECOSYSTEM INFOGRAPHIC
+     ========================================================= */
+  const ECOSYSTEM_GROUPS = {
+    core: {
+      id: 'core',
+      badge: 'Centerpiece Hub',
+      title: 'Core Team',
+      theme: 'theme-gold',
+      desc: 'Students and youth leads across Toronto keeping the 4-month roadmap moving, connecting schools, and planning the Spring 2027 celebration.',
+      meaning: 'You always have a real student crew ready to answer questions, share ideas, and plug your school into the wider network.',
+      cta: { type: 'button', action: 'goto-join', label: 'Join the Student Crew ↑', btnClass: 'btn btn-gold' }
+    },
+    equity: {
+      id: 'equity',
+      badge: 'Board Guidance',
+      title: 'TCDSB Equity Department',
+      theme: 'theme-blue',
+      desc: 'Helps guide Tara Na across Toronto Catholic schools, supports safe spaces, and backs student-led cultural leadership.',
+      meaning: 'Your club and school projects are backed at the board level so Filipino students feel seen, supported, and safe.',
+      cta: null
+    },
+    teachers: {
+      id: 'teachers',
+      badge: 'School Advisors',
+      title: 'Teacher Committee',
+      theme: 'theme-red',
+      desc: 'Filipino educators across the board who advise school clubs, help book spaces, and open doors so your ideas actually happen.',
+      meaning: 'Need a room for Never Alone Lunch or a staff sponsor to start a club? Teachers on this committee help make it happen.',
+      cta: { type: 'button', action: 'ask-teacher', label: "Get the 'Ask a Teacher' Script ↑", btnClass: 'btn btn-primary' }
+    },
+    fsa: {
+      id: 'fsa',
+      badge: 'Student Clubs',
+      title: 'FSA Collective',
+      theme: 'theme-blue',
+      desc: 'Filipino Student Associations and school reps running lunch hangouts, announcements, and projects right inside their own hallways.',
+      meaning: 'Connect with students already building at your high school—or start the first crew at your school with our help.',
+      cta: { type: 'button', action: 'find-school', label: 'Find Your School to Join ↑', btnClass: 'btn btn-primary' }
+    },
+    orgs: {
+      id: 'orgs',
+      badge: 'Community Partners',
+      title: 'Community Organizations',
+      theme: 'theme-red',
+      desc: 'Local youth and cultural organizations backing Tara Na with mentorship, workshops, and event support — starting with H4 Community, with more partners joining for Spring 2027.',
+      meaning: 'Get real-world mentors, creative workshops, volunteer hour opportunities, and event backing beyond your own school.',
+      cta: { type: 'link', href: 'https://h4community.org', label: 'Visit H4 Community ↗', btnClass: 'btn btn-primary' }
+    }
+  };
+
+  const ecoStage = document.getElementById('ecosystem-stage');
+  const ecoWiresSvg = document.getElementById('ecosystem-wires');
+  const ecoCards = Array.from(document.querySelectorAll('.eco-card[data-eco-id]'));
+  const ecoCardMap = {
+    equity: document.getElementById('eco-card-equity'),
+    teachers: document.getElementById('eco-card-teachers'),
+    core: document.getElementById('eco-card-core'),
+    fsa: document.getElementById('eco-card-fsa'),
+    orgs: document.getElementById('eco-card-orgs')
+  };
+
+  const wireBaseTopH = document.getElementById('wire-base-top-h');
+  const wireBaseTopV = document.getElementById('wire-base-top-v');
+  const wireBaseBotH = document.getElementById('wire-base-bot-h');
+  const wireBaseBotV = document.getElementById('wire-base-bot-v');
+  const wireNodeTop = document.getElementById('wire-node-top');
+  const wireNodeBot = document.getElementById('wire-node-bot');
+
+  const wireHlMap = {
+    equity: document.getElementById('wire-hl-equity'),
+    teachers: document.getElementById('wire-hl-teachers'),
+    fsa: document.getElementById('wire-hl-fsa'),
+    orgs: document.getElementById('wire-hl-orgs')
+  };
+  const wirePulseMap = {
+    equity: document.getElementById('wire-pulse-equity'),
+    teachers: document.getElementById('wire-pulse-teachers'),
+    fsa: document.getElementById('wire-pulse-fsa'),
+    orgs: document.getElementById('wire-pulse-orgs')
+  };
+
+  const ecoSpotlight = document.getElementById('ecosystem-spotlight');
+  const spotlightPromptState = document.getElementById('spotlight-prompt-state');
+  const spotlightActiveState = document.getElementById('spotlight-active-state');
+  const spotlightBadge = document.getElementById('spotlight-badge');
+  const spotlightTitle = document.getElementById('spotlight-title');
+  const spotlightDesc = document.getElementById('spotlight-desc');
+  const spotlightMeaning = document.getElementById('spotlight-meaning');
+  const spotlightCtaCol = document.getElementById('spotlight-cta-col');
+  const spotlightResetBtn = document.getElementById('spotlight-reset-btn');
+  const inPersonDrawer = document.getElementById('in-person-drawer');
+
+  let activeEcoId = null;
+  let hoveredEcoId = null;
+  let wiresDrawnOnce = false;
+
+  function computeEcosystemWires() {
+    if (!ecoStage || !ecoWiresSvg) return;
+    if (window.innerWidth < 900) return;
+    if (!ecoCardMap.equity || !ecoCardMap.teachers || !ecoCardMap.core || !ecoCardMap.fsa || !ecoCardMap.orgs) return;
+
+    const sRect = ecoStage.getBoundingClientRect();
+    if (sRect.width === 0 || sRect.height === 0) return;
+
+    const rel = (el) => {
+      const r = el.getBoundingClientRect();
+      return {
+        left: r.left - sRect.left,
+        right: r.right - sRect.left,
+        top: r.top - sRect.top,
+        bottom: r.bottom - sRect.top,
+        midX: r.left - sRect.left + r.width / 2,
+        midY: r.top - sRect.top + r.height / 2
+      };
+    };
+
+    const tl = rel(ecoCardMap.equity);
+    const tr = rel(ecoCardMap.teachers);
+    const core = rel(ecoCardMap.core);
+    const bl = rel(ecoCardMap.fsa);
+    const br = rel(ecoCardMap.orgs);
+
+    const w = Math.round(sRect.width);
+    const h = Math.round(sRect.height);
+    ecoWiresSvg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+
+    // Strictly 2 clean T-junctions: top horizontal + vertical stem into Core top; bottom horizontal + vertical stem into Core bottom
+    const topY = Math.min((tl.midY + tr.midY) / 2, core.top - 22);
+    const botY = Math.max((bl.midY + br.midY) / 2, core.bottom + 22);
+    const cx = core.midX;
+
+    const dTopH = `M ${tl.right.toFixed(1)} ${topY.toFixed(1)} L ${tr.left.toFixed(1)} ${topY.toFixed(1)}`;
+    const dTopV = `M ${cx.toFixed(1)} ${topY.toFixed(1)} L ${cx.toFixed(1)} ${core.top.toFixed(1)}`;
+    const dBotH = `M ${bl.right.toFixed(1)} ${botY.toFixed(1)} L ${br.left.toFixed(1)} ${botY.toFixed(1)}`;
+    const dBotV = `M ${cx.toFixed(1)} ${core.bottom.toFixed(1)} L ${cx.toFixed(1)} ${botY.toFixed(1)}`;
+
+    if (wireBaseTopH) wireBaseTopH.setAttribute('d', dTopH);
+    if (wireBaseTopV) wireBaseTopV.setAttribute('d', dTopV);
+    if (wireBaseBotH) wireBaseBotH.setAttribute('d', dBotH);
+    if (wireBaseBotV) wireBaseBotV.setAttribute('d', dBotV);
+
+    if (wireNodeTop) {
+      wireNodeTop.setAttribute('cx', cx.toFixed(1));
+      wireNodeTop.setAttribute('cy', topY.toFixed(1));
+    }
+    if (wireNodeBot) {
+      wireNodeBot.setAttribute('cx', cx.toFixed(1));
+      wireNodeBot.setAttribute('cy', botY.toFixed(1));
+    }
+
+    // Per-card highlight paths running from outer card -> junction node -> Core Team hub
+    const dEquity = `M ${tl.right.toFixed(1)} ${topY.toFixed(1)} L ${cx.toFixed(1)} ${topY.toFixed(1)} L ${cx.toFixed(1)} ${core.top.toFixed(1)}`;
+    const dTeachers = `M ${tr.left.toFixed(1)} ${topY.toFixed(1)} L ${cx.toFixed(1)} ${topY.toFixed(1)} L ${cx.toFixed(1)} ${core.top.toFixed(1)}`;
+    const dFsa = `M ${bl.right.toFixed(1)} ${botY.toFixed(1)} L ${cx.toFixed(1)} ${botY.toFixed(1)} L ${cx.toFixed(1)} ${core.bottom.toFixed(1)}`;
+    const dOrgs = `M ${br.left.toFixed(1)} ${botY.toFixed(1)} L ${cx.toFixed(1)} ${botY.toFixed(1)} L ${cx.toFixed(1)} ${core.bottom.toFixed(1)}`;
+
+    const perCardD = { equity: dEquity, teachers: dTeachers, fsa: dFsa, orgs: dOrgs };
+    Object.keys(perCardD).forEach((key) => {
+      if (wireHlMap[key]) wireHlMap[key].setAttribute('d', perCardD[key]);
+      if (wirePulseMap[key]) wirePulseMap[key].setAttribute('d', perCardD[key]);
+    });
+  }
+
+  function updateWireHighlights() {
+    const litSet = new Set();
+    const sources = [activeEcoId, hoveredEcoId].filter(Boolean);
+    sources.forEach((id) => {
+      if (id === 'core') {
+        litSet.add('equity');
+        litSet.add('teachers');
+        litSet.add('fsa');
+        litSet.add('orgs');
+      } else if (id in wireHlMap) {
+        litSet.add(id);
+      }
+    });
+
+    Object.keys(wireHlMap).forEach((key) => {
+      const lit = litSet.has(key);
+      if (wireHlMap[key]) wireHlMap[key].classList.toggle('is-lit', lit);
+      if (wirePulseMap[key]) wirePulseMap[key].classList.toggle('is-lit', lit);
+    });
+
+    const topActive = litSet.has('equity') || litSet.has('teachers');
+    const botActive = litSet.has('fsa') || litSet.has('orgs');
+    if (wireNodeTop) wireNodeTop.classList.toggle('is-pulsing', topActive);
+    if (wireNodeBot) wireNodeBot.classList.toggle('is-pulsing', botActive);
+  }
+
+  function handleEcoAction(action) {
+    const joinSec = document.getElementById('join');
+    if (action === 'goto-join' || action === 'find-school') {
+      if (joinSec) {
+        joinSec.scrollIntoView({ behavior: prefersReducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
+      }
+      if (schoolSearchInput) {
+        schoolSearchInput.focus({ preventScroll: true });
+      }
+    } else if (action === 'ask-teacher') {
+      state.tone = 'teacher';
+      syncJoinUI();
+      if (inPersonDrawer) {
+        inPersonDrawer.open = true;
+      }
+      const targetEl = inPersonDrawer || joinSec;
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: prefersReducedMotion.matches ? 'auto' : 'smooth', block: 'center' });
+      }
+      if (joinTextarea) {
+        joinTextarea.focus({ preventScroll: true });
+      }
+    }
+  }
+
+  function setEcoSpotlight(ecoId) {
+    activeEcoId = ecoId && ECOSYSTEM_GROUPS[ecoId] ? ecoId : null;
+
+    if (ecoStage) {
+      ecoStage.classList.toggle('has-spotlight', Boolean(activeEcoId));
+    }
+
+    ecoCards.forEach((card) => {
+      const isSelected = card.dataset.ecoId === activeEcoId;
+      card.classList.toggle('is-selected', isSelected);
+      card.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+    });
+
+    if (ecoSpotlight && spotlightPromptState && spotlightActiveState) {
+      ALL_THEMES.forEach((t) => ecoSpotlight.classList.remove(t));
+      if (!activeEcoId) {
+        ecoSpotlight.classList.remove('is-open');
+        spotlightPromptState.hidden = false;
+        spotlightActiveState.hidden = true;
+        if (spotlightCtaCol) spotlightCtaCol.innerHTML = '';
+      } else {
+        const g = ECOSYSTEM_GROUPS[activeEcoId];
+        ecoSpotlight.classList.add('is-open', g.theme);
+        spotlightPromptState.hidden = true;
+        spotlightActiveState.hidden = false;
+        if (spotlightBadge) spotlightBadge.textContent = g.badge;
+        if (spotlightTitle) spotlightTitle.textContent = g.title;
+        if (spotlightDesc) spotlightDesc.textContent = g.desc;
+        if (spotlightMeaning) spotlightMeaning.textContent = g.meaning;
+        if (spotlightCtaCol) {
+          spotlightCtaCol.innerHTML = '';
+          if (g.cta) {
+            if (g.cta.type === 'link') {
+              const a = document.createElement('a');
+              a.href = g.cta.href;
+              a.target = '_blank';
+              a.rel = 'noopener noreferrer';
+              a.className = g.cta.btnClass;
+              a.textContent = g.cta.label;
+              spotlightCtaCol.appendChild(a);
+            } else {
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = g.cta.btnClass;
+              btn.dataset.ecoAction = g.cta.action;
+              btn.textContent = g.cta.label;
+              btn.addEventListener('click', () => handleEcoAction(g.cta.action));
+              spotlightCtaCol.appendChild(btn);
+            }
+          }
+        }
+      }
+    }
+
+    updateWireHighlights();
+  }
+
+  ecoCards.forEach((card) => {
+    const id = card.dataset.ecoId;
+    card.addEventListener('click', () => {
+      setEcoSpotlight(activeEcoId === id ? null : id);
+    });
+    card.addEventListener('mouseenter', () => {
+      hoveredEcoId = id;
+      updateWireHighlights();
+    });
+    card.addEventListener('mouseleave', () => {
+      if (hoveredEcoId === id) hoveredEcoId = null;
+      updateWireHighlights();
+    });
+    card.addEventListener('focus', () => {
+      hoveredEcoId = id;
+      updateWireHighlights();
+    });
+    card.addEventListener('blur', () => {
+      if (hoveredEcoId === id) hoveredEcoId = null;
+      updateWireHighlights();
+    });
+  });
+
+  if (spotlightResetBtn) {
+    spotlightResetBtn.addEventListener('click', () => setEcoSpotlight(null));
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && activeEcoId) {
+      setEcoSpotlight(null);
+    }
+  });
+
+  // Scroll-in reveal + smooth stroke-dashoffset wire draw (runs once)
+  function revealEcosystem() {
+    if (!ecoStage || wiresDrawnOnce) return;
+    wiresDrawnOnce = true;
+    computeEcosystemWires();
+
+    if (!prefersReducedMotion.matches) {
+      const basePaths = [wireBaseTopH, wireBaseTopV, wireBaseBotH, wireBaseBotV].filter(Boolean);
+      basePaths.forEach((p) => {
+        if (typeof p.getTotalLength === 'function') {
+          const len = p.getTotalLength();
+          if (len > 0) {
+            p.style.strokeDasharray = `${len}`;
+            p.style.strokeDashoffset = `${len}`;
+          }
+        }
+      });
+      ecoStage.classList.add('is-revealed');
+      requestAnimationFrame(() => {
+        ecoStage.classList.add('is-wires-drawing');
+        basePaths.forEach((p) => {
+          p.style.strokeDashoffset = '0';
+        });
+      });
+      setTimeout(() => {
+        ecoStage.classList.add('is-interactive');
+        basePaths.forEach((p) => {
+          p.style.strokeDasharray = '';
+          p.style.strokeDashoffset = '';
+        });
+      }, 800);
+    } else {
+      ecoStage.classList.add('is-revealed', 'is-interactive');
+    }
+  }
+
+  if (ecoStage) {
+    if (!prefersReducedMotion.matches && 'IntersectionObserver' in window) {
+      const ecoObs = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            ecoObs.disconnect();
+            revealEcosystem();
+          }
+        },
+        { threshold: 0.14 }
+      );
+      ecoObs.observe(ecoStage);
+    } else {
+      revealEcosystem();
+    }
+
+    let wireRaf = 0;
+    const scheduleWires = () => {
+      cancelAnimationFrame(wireRaf);
+      wireRaf = requestAnimationFrame(computeEcosystemWires);
+    };
+
+    if ('ResizeObserver' in window) {
+      const ro = new ResizeObserver(scheduleWires);
+      ro.observe(ecoStage);
+    }
+    window.addEventListener('resize', scheduleWires, { passive: true });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(scheduleWires);
+    }
+    scheduleWires();
+  }
+
   function announceCopy(message, isSuccess) {
     if (!copyStatus) return;
     let msg = message;
